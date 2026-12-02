@@ -205,7 +205,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
         <div className={styles.impactBar}>
           <span className="text-[#2dd4bf]"><IconImpact /></span>
           <div className="flex-1">
-            <p className="text-slate-400 text-xs uppercase tracking-widest mb-0.5">Customer Impact</p>
+            <p className="text-slate-400 text-xs uppercase tracking-widest mb-0.5">{feature.impactKicker ?? 'Customer Impact'}</p>
             <a
               href={feature.impactUrl}
               target="_blank"
@@ -269,7 +269,7 @@ function Features() {
           <div className="rounded-3xl border-2 border-dashed border-white/10 px-10 py-24 flex flex-col items-center justify-center text-center">
             <p className="text-slate-500 text-xs uppercase tracking-widest mb-6">Coming Next</p>
             <div className="flex flex-wrap gap-3 justify-center mb-6">
-              {['Micro Frontend Architecture', 'RBAC', 'i18n Multi-Language Support'].map((label) => (
+              {['RBAC', 'i18n Multi-Language Support'].map((label) => (
                 <span key={label} className="text-sm font-medium px-4 py-2 rounded-full bg-white/5 text-slate-400 border border-white/10">
                   {label}
                 </span>

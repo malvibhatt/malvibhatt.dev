@@ -37,9 +37,13 @@ function Hero() {
           <h1 className={styles.name}>Malvi Bhatt</h1>
           <h2 className={styles.role}>Software Engineer</h2>
           <p className={styles.bio}>
-            9+ years of experience architecting and delivering high-performance,
-            scalable web applications. Specialized in Angular ecosystems, micro frontend
-            architecture, and design systems.
+            Software engineer by trade, problem solver by habit, and a decade into
+            building things for the web. I've worked on frontends, backends, and the
+            bridges between them, with React, Angular, TypeScript, and Node.js in my
+            toolbox. From live depot maps for EV fleets to kiosks that take your burger
+            order, I love making complex things feel simple. When I'm not shipping, I'm
+            tinkering with AI agents and LLMs in side projects. Curiosity is my favorite
+            framework.
           </p>
 
           <div className={styles.btnRow}>
