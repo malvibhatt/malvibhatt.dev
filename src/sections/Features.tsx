@@ -1,17 +1,9 @@
 import { useState } from 'react';
-
-function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      {direction === 'left'
-        ? <polyline points="15 18 9 12 15 6" />
-        : <polyline points="9 18 15 12 9 6" />}
-    </svg>
-  );
-}
+import { Lightbox, ChevronIcon } from '../components/Lightbox';
 
 function ScreenshotCarousel({ screenshots, title, disclaimer }: { screenshots: string[]; title: string; disclaimer?: string }) {
   const [current, setCurrent] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const hasMultiple = screenshots.length > 1;
 
   const prev = () => setCurrent((c) => (c === 0 ? screenshots.length - 1 : c - 1));
@@ -23,7 +15,8 @@ function ScreenshotCarousel({ screenshots, title, disclaimer }: { screenshots: s
         <img
           src={screenshots[current]}
           alt={`${title} screenshot ${current + 1}`}
-          className="w-full object-contain max-h-96"
+          className="w-full object-contain max-h-96 cursor-zoom-in"
+          onClick={() => setLightboxIndex(current)}
         />
         {hasMultiple && (
           <>
@@ -43,6 +36,14 @@ function ScreenshotCarousel({ screenshots, title, disclaimer }: { screenshots: s
       </div>
       {disclaimer && (
         <p className="text-slate-600 text-xs italic mt-3 text-center">{disclaimer}</p>
+      )}
+      {lightboxIndex !== null && (
+        <Lightbox
+          screenshots={screenshots}
+          startIndex={lightboxIndex}
+          name={title}
+          onClose={() => setLightboxIndex(null)}
+        />
       )}
     </div>
   );
