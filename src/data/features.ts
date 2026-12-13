@@ -1,6 +1,6 @@
-import siteMapOverview from '../assets/features/overview-site-map.png';
-import siteMapZoneADetailed from '../assets/features/zone-a-detailed-site-map.png';
-import siteMapZoneASidebar from '../assets/features/zone-a-sidebar-details.png';
+import siteMapOverview from '../assets/features/site-map-1-overview-light.png';
+import siteMapZoneA from '../assets/features/site-map-2-zone-a-light.png';
+import siteMapSpotDetails from '../assets/features/site-map-3-spot-details-light.png';
 
 export type Challenge = {
   title: string;
@@ -64,7 +64,7 @@ export const features: Feature[] = [
       'Click any parking spot → a side panel slides in with full charger & vehicle details',
       'Animated zone transitions when zooming between different areas of the site',
     ],
-    screenshots: [siteMapOverview, siteMapZoneADetailed, siteMapZoneASidebar],
+    screenshots: [siteMapOverview, siteMapZoneA, siteMapSpotDetails],
     screenshotDisclaimer: 'Screenshots are recreated locally with dummy data for reference purposes only and do not represent actual production data.',
     impactUrl: 'http://linkedin.com/feed/update/urn:li:ugcPost:7363844747385364480/',
     impactLabel: 'See customer recognition on LinkedIn',

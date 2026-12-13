@@ -1,4 +1,4 @@
-import resumePdf from '../assets/Malvi Bhatt.pdf';
+import resumePdf from '../assets/Malvi Bhatt- Senior Software Engineer.pdf';
 
 type ResumeModalProps = {
   isOpen: boolean;
