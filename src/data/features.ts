@@ -1,6 +1,6 @@
-import siteMapOverview from '../assets/features/site-map-1-overview-light.png';
-import siteMapZoneA from '../assets/features/site-map-2-zone-a-light.png';
-import siteMapSpotDetails from '../assets/features/site-map-3-spot-details-light.png';
+import siteMapOverview from '../assets/features/site-map-1-overview-light.webp';
+import siteMapZoneA from '../assets/features/site-map-2-zone-a-light.webp';
+import siteMapSpotDetails from '../assets/features/site-map-3-spot-details-light.webp';
 
 export type Challenge = {
   title: string;
@@ -17,7 +17,7 @@ export type Feature = {
   challenges: Challenge[];
   solution: string;
   solutionPoints: string[];
-  screenshots?: string[];         // optional — add when available
+  screenshots?: string[];         // optional, add when available
   screenshotDisclaimer?: string;  // shown below screenshots when set
   impactUrl?: string;
   impactLabel?: string;

@@ -1,22 +1,184 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Self-hosted fonts (latin subset, variable)
+   Loaded as real @font-face rules, not @import. A Google Fonts
+   @import placed after other rules gets dropped at build time.
+   ============================================================ */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   Design tokens: "Soft Modern"
+   Warm off-white paper, near-black ink, one deep green accent.
+   Rule: accent appears a handful of times per screen, no more.
+   ============================================================ */
 @theme {
-  --color-navy: #0f172a;
-  --color-navy-light: #1e293b;
-  --color-cream: #f8f5f0;
-  --color-accent: #2dd4bf;
-  --color-accent-dark: #0f9488;
-  --font-sans: 'Inter', sans-serif;
+  /* surfaces */
+  --color-paper: #f8f9f6;       /* page background */
+  --color-band: #f2f4f0;        /* alternating section band */
+  --color-surface: #ffffff;     /* cards, form fields */
+  --color-ink-deep: #0f1310;    /* the one dark section (contact) */
+
+  /* text */
+  --color-ink: #121613;         /* headings */
+  --color-body: #4d564f;        /* paragraphs */
+  --color-muted: #879085;       /* labels, metadata, captions */
+
+  /* accent */
+  --color-accent: #2f6b50;
+  --color-accent-hover: #24523d;
+  --color-accent-soft: #e8efe9; /* tinted fills */
+  --color-accent-light: #8fd0ae; /* accent legible on the dark section */
+
+  /* lines */
+  --color-rule: #e3e6e1;        /* hairline dividers + card borders */
+  --color-rule-strong: #c9cfc7; /* secondary button borders */
+
+  /* type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* motion */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* clears the fixed navbar on anchor jumps */
+  }
 
-* {
-  scroll-behavior: smooth;
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fraunces carries an optical-size axis (9 to 144): let the browser pick the
+     right one per size, so large headings get display contrast and small
+     ones stay sturdy. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f8f5f0;
-  color: #0f172a;
+/* ============================================================
+   Scroll reveal, paired with useReveal(). Elements start hidden
+   and are released when they enter the viewport.
+   ============================================================ */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Offer card visuals. Small looping SVG diagrams that explain
+   each claim at a glance. Pure CSS, no JS, no raster assets.
+   ============================================================ */
+@keyframes ov-draw   { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes ov-area   { 0%, 18% { opacity: 0; } 55%, 100% { opacity: 0.1; } }
+@keyframes ov-ping   { 0% { r: 3; opacity: 0.55; } 70%, 100% { r: 13; opacity: 0; } }
+@keyframes ov-blink  { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0.25; } }
+@keyframes ov-flow   { 0% { transform: translateY(0); opacity: 0; }
+                       15% { opacity: 1; }
+                       75% { opacity: 1; }
+                       100% { transform: translateY(32px); opacity: 0; } }
+@keyframes ov-land   { 0%, 60% { opacity: 0.35; } 72%, 90% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes ov-tick   { 0%, 10% { stroke-dashoffset: 14; } 28%, 100% { stroke-dashoffset: 0; } }
+@keyframes ov-fill   { 0%, 8% { opacity: 0; transform: scale(0.6); }
+                       26%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ov-sweep  { 0% { transform: translateY(-6px); opacity: 0; }
+                       20%, 80% { opacity: 0.09; }
+                       100% { transform: translateY(78px); opacity: 0; } }
+
+.ov-draw  { stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+            animation: ov-draw 3.2s var(--ease-soft) infinite; }
+.ov-area  { animation: ov-area 3.2s var(--ease-soft) infinite; }
+.ov-ping  { animation: ov-ping 2.6s var(--ease-soft) infinite; }
+.ov-blink { animation: ov-blink 1.5s steps(1, end) infinite; }
+.ov-flow  { animation: ov-flow 2.4s var(--ease-soft) infinite; }
+.ov-land  { animation: ov-land 2.4s var(--ease-soft) infinite; }
+.ov-tick  { stroke-dasharray: 14; stroke-dashoffset: 14;
+            animation: ov-tick 3.4s var(--ease-soft) infinite; }
+.ov-fill  { transform-origin: center; animation: ov-fill 3.4s var(--ease-soft) infinite; }
+.ov-sweep { animation: ov-sweep 3.4s var(--ease-soft) infinite; }
+
+/* Reduced motion: stop the loops and hold a finished, legible frame rather
+   than letting the global 0.01ms override freeze them mid-draw. */
+@media (prefers-reduced-motion: reduce) {
+  .ov-draw, .ov-area, .ov-ping, .ov-blink,
+  .ov-flow, .ov-land, .ov-tick, .ov-fill, .ov-sweep {
+    animation: none !important;
+  }
+  .ov-draw  { stroke-dashoffset: 0; }
+  .ov-area  { opacity: 0.1; }
+  .ov-tick  { stroke-dashoffset: 0; }
+  .ov-fill  { opacity: 1; transform: none; }
+  .ov-ping, .ov-sweep { opacity: 0; }
+  .ov-flow  { opacity: 1; }
+  .ov-land  { opacity: 1; }
 }

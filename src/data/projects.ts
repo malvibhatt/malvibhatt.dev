@@ -1,20 +1,20 @@
-import depot360Fleet from '../assets/project screenshots/depot360/fleet-dashboard.png';
-import depot360Charger from '../assets/project screenshots/depot360/charger-dashboard.png';
-import grubbrr from '../assets/project screenshots/grubbrr.png';
-import clickEat1 from '../assets/project screenshots/click-eat/click-eat1.png';
-import clickEat2 from '../assets/project screenshots/click-eat/click-eat2.png';
-import clickEat3 from '../assets/project screenshots/click-eat/click-eat3.png';
-import clickEat4 from '../assets/project screenshots/click-eat/click-eat4.png';
-import clickEat5 from '../assets/project screenshots/click-eat/click-eat5.png';
-import clickEat6 from '../assets/project screenshots/click-eat/click-eat6.png';
-import ems from '../assets/project screenshots/EMS.png';
-import wellness from '../assets/project screenshots/wellness.png';
-import motive81 from '../assets/project screenshots/motive8/motive81.png';
-import motive82 from '../assets/project screenshots/motive8/motive82.png';
-import motive83 from '../assets/project screenshots/motive8/motive83.png';
-import motive84 from '../assets/project screenshots/motive8/motive84.png';
-import motive85 from '../assets/project screenshots/motive8/motive85.png';
-import itsmycab from '../assets/project screenshots/itsmycab1.jpg';
+import depot360Fleet from '../assets/project screenshots/depot360/fleet-dashboard.webp';
+import depot360Charger from '../assets/project screenshots/depot360/charger-dashboard.webp';
+import grubbrr from '../assets/project screenshots/grubbrr.webp';
+import clickEat1 from '../assets/project screenshots/click-eat/click-eat1.webp';
+import clickEat2 from '../assets/project screenshots/click-eat/click-eat2.webp';
+import clickEat3 from '../assets/project screenshots/click-eat/click-eat3.webp';
+import clickEat4 from '../assets/project screenshots/click-eat/click-eat4.webp';
+import clickEat5 from '../assets/project screenshots/click-eat/click-eat5.webp';
+import clickEat6 from '../assets/project screenshots/click-eat/click-eat6.webp';
+import ems from '../assets/project screenshots/EMS.webp';
+import wellness from '../assets/project screenshots/wellness.webp';
+import motive81 from '../assets/project screenshots/motive8/motive81.webp';
+import motive82 from '../assets/project screenshots/motive8/motive82.webp';
+import motive83 from '../assets/project screenshots/motive8/motive83.webp';
+import motive84 from '../assets/project screenshots/motive8/motive84.webp';
+import motive85 from '../assets/project screenshots/motive8/motive85.webp';
+import itsmycab from '../assets/project screenshots/itsmycab1.webp';
 
 export type Sector = 'All' | 'Food & Hospitality' | 'Industrial IoT' | 'HealthTech' | 'Mobility' | 'EV Infrastructure';
 
@@ -109,9 +109,9 @@ export const projects: Project[] = [
 export const sectors: Sector[] = ['All', 'EV Infrastructure', 'Food & Hospitality', 'Industrial IoT', 'HealthTech', 'Mobility'];
 
 export const sectorMeta: Record<Exclude<Sector, 'All'>, { color: string; bg: string; border: string; dot: string }> = {
-  'Food & Hospitality':    { color: 'text-orange-300', bg: 'bg-orange-950/50',  border: 'border-orange-500/20', dot: 'bg-orange-400' },
-  'Industrial IoT':  { color: 'text-green-300',  bg: 'bg-green-950/50',   border: 'border-green-500/20',  dot: 'bg-green-400'  },
-  'HealthTech':   { color: 'text-purple-300', bg: 'bg-purple-950/50',  border: 'border-purple-500/20', dot: 'bg-purple-400' },
-  'Mobility':         { color: 'text-blue-300',   bg: 'bg-blue-950/50',    border: 'border-blue-500/20',   dot: 'bg-blue-400'   },
-  'EV Infrastructure': { color: 'text-teal-300',   bg: 'bg-teal-950/50',    border: 'border-teal-500/20',   dot: 'bg-teal-400'   },
+  'Food & Hospitality': { color: 'text-orange-800', bg: 'bg-orange-50', border: 'border-orange-200', dot: 'bg-orange-500' },
+  'Industrial IoT':     { color: 'text-lime-800',   bg: 'bg-lime-50',   border: 'border-lime-200',   dot: 'bg-lime-600'   },
+  'HealthTech':         { color: 'text-purple-800', bg: 'bg-purple-50', border: 'border-purple-200', dot: 'bg-purple-500' },
+  'Mobility':           { color: 'text-blue-800',   bg: 'bg-blue-50',   border: 'border-blue-200',   dot: 'bg-blue-500'   },
+  'EV Infrastructure':  { color: 'text-teal-800',   bg: 'bg-teal-50',   border: 'border-teal-200',   dot: 'bg-teal-600'   },
 };

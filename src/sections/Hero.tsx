@@ -1,70 +1,96 @@
 import { useState } from 'react';
 import ResumeModal from '../components/ResumeModal';
-import profilePicture from '../assets/profile-picture.png';
+import { useReveal } from '../hooks/useReveal';
+import profilePicture from '../assets/profile-picture.webp';
+
+/* Short, concrete credibility markers. A recruiter reads these before
+   they read the paragraph, so keep them to four and keep them scannable. */
+const proofPoints = [
+  'Siemens',
+  '10 years',
+  'React & Angular',
+  'Hybrid or remote · Canada',
+];
 
 const styles = {
-  section: "min-h-screen bg-[#0f172a] flex items-center pt-16 relative overflow-hidden",
-  inner: "max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-16 py-24 relative z-10",
-  textBlock: "flex-1 text-center md:text-left",
-  greeting: "text-[#2dd4bf] text-lg font-medium tracking-widest uppercase mb-3",
-  name: "text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4",
-  role: "text-2xl md:text-3xl font-light text-slate-400 mb-6",
-  bio: "text-slate-400 text-lg leading-relaxed mb-10 max-w-xl",
-  btnRow: "flex gap-4 justify-center md:justify-start flex-wrap",
-  primaryBtn: "bg-[#2dd4bf] text-[#0f172a] px-7 py-3 rounded-full font-semibold hover:bg-[#0f9488] hover:text-white transition-all duration-200 shadow-lg shadow-teal-500/20",
-  secondaryBtn: "border border-slate-600 text-slate-300 px-7 py-3 rounded-full font-medium hover:border-[#2dd4bf] hover:text-[#2dd4bf] transition-all duration-200",
-  photoWrapper: "flex-shrink-0 relative",
-  photoRing: "w-64 h-64 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-[#2dd4bf]/30 to-[#0f172a] flex items-center justify-center ring-2 ring-[#2dd4bf]/40 ring-offset-4 ring-offset-[#0f172a]",
-  photoPlaceholder: "w-56 h-56 md:w-64 md:h-64 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 text-sm",
-  // Decorative blobs in background
-  blob1: "absolute top-20 right-10 w-96 h-96 bg-[#2dd4bf]/5 rounded-full blur-3xl pointer-events-none",
-  blob2: "absolute bottom-10 left-0 w-72 h-72 bg-teal-900/30 rounded-full blur-3xl pointer-events-none",
+  section: "relative bg-paper pt-28 pb-20 md:pt-36 md:pb-28 px-6 md:px-8 overflow-hidden",
+  inner: "relative max-w-5xl mx-auto grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center",
+
+  eyebrow: "font-mono text-[11px] tracking-[0.14em] uppercase text-accent mb-5 reveal",
+  name: "text-[3.25rem] leading-[1.02] md:text-7xl font-semibold tracking-[-0.02em] text-ink mb-4 reveal",
+  role: "text-[1.4rem] md:text-[1.6rem] font-light leading-snug text-body mb-6 max-w-[24ch] reveal",
+  bio: "text-[1.0625rem] md:text-lg leading-relaxed text-body max-w-[46ch] mb-9 reveal",
+
+  btnRow: "flex flex-wrap gap-3 mb-11 reveal",
+  primaryBtn: "inline-flex items-center justify-center bg-accent text-white px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide hover:bg-accent-hover transition-colors duration-200",
+  secondaryBtn: "inline-flex items-center justify-center border border-rule-strong text-ink px-7 py-3.5 rounded-full text-sm font-medium tracking-wide hover:border-ink transition-colors duration-200",
+
+  proofRow: "flex flex-wrap gap-x-7 gap-y-3 font-mono text-[11px] tracking-[0.07em] uppercase text-muted reveal",
+  proofItem: "flex items-center gap-2.5",
+  proofDot: "w-1 h-1 rounded-full bg-accent flex-shrink-0",
+
+  photoWrap: "justify-self-center md:justify-self-end reveal",
+  photo: "w-52 h-[16.5rem] md:w-[16.5rem] md:h-[21rem] rounded-2xl object-cover border border-rule bg-band",
+
+  // A single soft wash behind the photo. One decorative element, not three.
+  glow: "pointer-events-none absolute -top-24 -right-32 w-[34rem] h-[34rem] rounded-full bg-accent-soft blur-3xl opacity-60",
 };
 
 function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const revealRef = useReveal<HTMLDivElement>();
 
   return (
     <section id="home" className={styles.section}>
-      {/* Background decorative blobs */}
-      <div className={styles.blob1} />
-      <div className={styles.blob2} />
+      <div className={styles.glow} aria-hidden="true" />
 
-      <div className={styles.inner}>
-        {/* Left: Text content */}
-        <div className={styles.textBlock}>
-          <p className={styles.greeting}>Hi, I'm</p>
-          <h1 className={styles.name}>Malvi Bhatt</h1>
-          <h2 className={styles.role}>Software Engineer</h2>
-          <p className={styles.bio}>
-            Software engineer by trade, problem solver by habit, and a decade into
-            building things for the web. I've worked on frontends, backends, and the
-            bridges between them, with React, Angular, TypeScript, and Node.js in my
-            toolbox. From live depot maps for EV fleets to kiosks that take your burger
-            order, I love making complex things feel simple. When I'm not shipping, I'm
-            tinkering with AI agents and LLMs in side projects. Curiosity is my favorite
-            framework.
+      <div ref={revealRef} className={styles.inner}>
+        <div>
+          <p className={styles.eyebrow} data-reveal>
+            Senior Software Engineer · Ottawa, Canada
           </p>
 
-          <div className={styles.btnRow}>
+          <h1 className={styles.name} data-reveal>
+            Malvi Bhatt
+          </h1>
+
+          <h2 className={styles.role} data-reveal>
+            I make complex things feel simple.
+          </h2>
+
+          <p className={styles.bio} data-reveal>
+            Ten years building for the web, from live depot maps for EV charging
+            fleets to the kiosks that take your burger order.
+          </p>
+
+          <div className={styles.btnRow} data-reveal>
             <button className={styles.primaryBtn} onClick={() => setIsModalOpen(true)}>
-              View Resume
+              View résumé
             </button>
             <a href="#contact" className={styles.secondaryBtn}>
-              Contact Me
+              Get in touch
             </a>
           </div>
+
+          <ul className={styles.proofRow} data-reveal>
+            {proofPoints.map((point) => (
+              <li key={point} className={styles.proofItem}>
+                <span className={styles.proofDot} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Right: Photo */}
-        <div className={styles.photoWrapper}>
-          <div className={styles.photoRing}>
-            <img
-              src={profilePicture}
-              alt="Malvi Bhatt"
-              className={styles.photoPlaceholder + " object-cover"}
-            />
-          </div>
+        <div className={styles.photoWrap} data-reveal>
+          <img
+            src={profilePicture}
+            alt="Malvi Bhatt"
+            width={800}
+            height={1018}
+            fetchPriority="high"
+            className={styles.photo}
+          />
         </div>
       </div>
 
