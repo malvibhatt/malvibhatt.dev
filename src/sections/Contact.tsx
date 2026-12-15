@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useReveal } from '../hooks/useReveal';
 
 const FORMSPREE_ID = 'xzdyrevd';
 
@@ -11,23 +12,27 @@ type FormFields = {
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 const styles = {
-  section: "bg-[#0f172a] py-24 px-6",
-  inner: "max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start",
-  label: "text-[#2dd4bf] text-sm font-semibold tracking-widest uppercase mb-3",
-  heading: "text-4xl font-extrabold text-white mb-4 leading-tight",
-  subheading: "text-slate-400 text-lg leading-relaxed mb-10",
-  infoItem: "flex items-center gap-4 mb-6",
-  infoIcon: "w-10 h-10 rounded-full bg-[#2dd4bf]/10 border border-[#2dd4bf]/20 flex items-center justify-center text-[#2dd4bf] flex-shrink-0",
-  infoText: "text-slate-300 text-sm",
-  infoLabel: "text-slate-500 text-xs uppercase tracking-widest mb-0.5",
-  form: "bg-[#1e293b] border border-white/10 rounded-3xl p-8",
+  /* The single dark section on the page, used once, as punctuation. */
+  section: "bg-ink-deep py-20 md:py-28 px-6 md:px-8",
+  inner: "max-w-5xl mx-auto grid md:grid-cols-2 gap-14 md:gap-20 items-start",
+
+  label: "font-mono text-[11px] tracking-[0.14em] uppercase text-accent-light mb-5 reveal",
+  heading: "text-[2.1rem] md:text-[2.6rem] font-semibold tracking-[-0.02em] leading-[1.12] !text-white mb-4 reveal",
+  subheading: "text-[1.0625rem] leading-relaxed text-white/60 mb-10 reveal",
+
+  infoItem: "flex items-center gap-4 mb-6 reveal",
+  infoIcon: "w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-accent-light flex-shrink-0",
+  infoText: "text-white/80 text-sm",
+  infoLabel: "font-mono text-[10px] uppercase tracking-[0.12em] text-white/40 mb-1",
+
+  form: "bg-white/[0.04] border border-white/10 rounded-2xl p-7 md:p-8 reveal",
   fieldGroup: "mb-5",
-  fieldLabel: "block text-slate-400 text-sm font-medium mb-2",
-  input: "w-full bg-slate-800/60 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-600 focus:outline-none focus:border-[#2dd4bf]/50 focus:ring-1 focus:ring-[#2dd4bf]/30 transition-colors",
-  textarea: "w-full bg-slate-800/60 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-600 focus:outline-none focus:border-[#2dd4bf]/50 focus:ring-1 focus:ring-[#2dd4bf]/30 transition-colors resize-none",
-  submitBtn: "w-full bg-[#2dd4bf] text-[#0f172a] py-3 rounded-full font-semibold hover:bg-[#0f9488] hover:text-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
-  successMsg: "flex items-center gap-3 bg-green-900/30 border border-green-500/20 text-green-300 text-sm rounded-2xl px-5 py-4 mt-4",
-  errorMsg: "flex items-center gap-3 bg-red-900/30 border border-red-500/20 text-red-300 text-sm rounded-2xl px-5 py-4 mt-4",
+  fieldLabel: "block text-white/60 text-[0.8rem] font-medium mb-2",
+  input: "w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-accent-light/50 focus:ring-1 focus:ring-accent-light/25 transition-colors",
+  textarea: "w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-accent-light/50 focus:ring-1 focus:ring-accent-light/25 transition-colors resize-none",
+  submitBtn: "w-full bg-accent-light text-ink-deep py-3.5 rounded-full text-sm font-semibold tracking-wide hover:bg-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
+  successMsg: "flex items-center gap-3 bg-accent-light/10 border border-accent-light/25 text-accent-light text-sm rounded-xl px-5 py-4 mt-4",
+  errorMsg: "flex items-center gap-3 bg-rose-400/10 border border-rose-400/25 text-rose-300 text-sm rounded-xl px-5 py-4 mt-4",
 };
 
 function MailIcon() {
@@ -57,6 +62,7 @@ function LinkedInIcon() {
 }
 
 function Contact() {
+  const revealRef = useReveal<HTMLDivElement>(70);
   const [form, setForm] = useState<FormFields>({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<FormStatus>('idle');
 
@@ -87,28 +93,28 @@ function Contact() {
 
   return (
     <section id="contact" className={styles.section}>
-      <div className={styles.inner}>
+      <div ref={revealRef} className={styles.inner}>
 
         {/* Left: Info */}
         <div>
-          <p className={styles.label}>Contact</p>
-          <h2 className={styles.heading}>Let's work<br />together</h2>
-          <p className={styles.subheading}>
-            I'm currently open to new opportunities. Feel free to reach out.
+          <p className={styles.label} data-reveal>Contact</p>
+          <h2 className={styles.heading} data-reveal>Let's work together</h2>
+          <p className={styles.subheading} data-reveal>
+            I'm open to new roles and always happy to talk shop. Usually reply within a day.
           </p>
 
           <div>
-            <div className={styles.infoItem}>
+            <div className={styles.infoItem} data-reveal>
               <div className={styles.infoIcon}><MailIcon /></div>
               <div>
                 <p className={styles.infoLabel}>Email</p>
-                <a href="mailto:malvisbhatt@gmail.com" className={styles.infoText + " hover:text-[#2dd4bf] transition-colors"}>
+                <a href="mailto:malvisbhatt@gmail.com" className={styles.infoText + " hover:text-accent-light transition-colors"}>
                   malvisbhatt@gmail.com
                 </a>
               </div>
             </div>
 
-            <div className={styles.infoItem}>
+            <div className={styles.infoItem} data-reveal>
               <div className={styles.infoIcon}><LocationIcon /></div>
               <div>
                 <p className={styles.infoLabel}>Location</p>
@@ -116,7 +122,7 @@ function Contact() {
               </div>
             </div>
 
-            <div className={styles.infoItem}>
+            <div className={styles.infoItem} data-reveal>
               <div className={styles.infoIcon}><LinkedInIcon /></div>
               <div>
                 <p className={styles.infoLabel}>LinkedIn</p>
@@ -124,7 +130,7 @@ function Contact() {
                   href="https://linkedin.com/in/malvi-bhatt/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.infoText + " hover:text-[#2dd4bf] transition-colors"}
+                  className={styles.infoText + " hover:text-accent-light transition-colors"}
                 >
                   linkedin.com/in/malvi-bhatt
                 </a>
@@ -134,7 +140,7 @@ function Contact() {
         </div>
 
         {/* Right: Form */}
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} onSubmit={handleSubmit} data-reveal>
           <div className={styles.fieldGroup}>
             <label className={styles.fieldLabel} htmlFor="name">Name</label>
             <input
@@ -178,12 +184,12 @@ function Contact() {
           </div>
 
           <button type="submit" disabled={status === 'sending'} className={styles.submitBtn}>
-            {status === 'sending' ? 'Sending...' : 'Send Message'}
+            {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
 
           {status === 'success' && (
             <div className={styles.successMsg}>
-              ✓ Message sent! I'll get back to you soon.
+              Message sent. I'll get back to you soon.
             </div>
           )}
           {status === 'error' && (

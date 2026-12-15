@@ -47,7 +47,7 @@ export function Lightbox({ screenshots, startIndex, name, onClose }: {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/92 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <button
@@ -72,7 +72,7 @@ export function Lightbox({ screenshots, startIndex, name, onClose }: {
         <img
           src={screenshots[current]}
           alt={`${name} screenshot ${current + 1}`}
-          className="max-h-[85vh] max-w-full object-contain rounded-xl shadow-2xl"
+          className="max-h-[85vh] max-w-full object-contain rounded-xl"
         />
 
         {hasMultiple && (

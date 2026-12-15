@@ -6,13 +6,13 @@ type ResumeModalProps = {
 };
 
 const styles = {
-  backdrop: "fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4",
-  modal: "bg-[#1e293b] border border-white/10 rounded-2xl shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col",
-  header: "flex items-center justify-between px-6 py-4 border-b border-white/10",
-  title: "text-white font-semibold text-lg tracking-tight",
-  downloadBtn: "bg-[#2dd4bf] text-[#0f172a] px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#0f9488] hover:text-white transition-all duration-200",
-  closeBtn: "text-slate-400 hover:text-white transition-colors duration-200 text-2xl leading-none",
-  viewer: "flex-1 overflow-hidden rounded-b-2xl",
+  backdrop: "fixed inset-0 bg-ink-deep/50 backdrop-blur-sm z-50 flex items-center justify-center p-4",
+  modal: "bg-surface border border-rule rounded-2xl shadow-xl shadow-ink/5 w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden",
+  header: "flex items-center justify-between gap-4 px-6 py-4 border-b border-rule",
+  title: "font-display text-lg text-ink tracking-tight",
+  downloadBtn: "bg-accent text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-accent-hover transition-colors duration-200",
+  closeBtn: "text-muted hover:text-ink transition-colors duration-200 text-2xl leading-none w-8 h-8 flex items-center justify-center",
+  viewer: "flex-1 overflow-hidden bg-band",
 };
 
 function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
@@ -25,7 +25,7 @@ function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         {/* Header */}
         <div className={styles.header}>
           <h2 className={styles.title}>
-            <span className="text-[#2dd4bf]">Malvi Bhatt</span> · Resume
+            Malvi Bhatt · Résumé
           </h2>
           <div className="flex items-center gap-3">
             <a href={resumePdf} download="Malvi Bhatt.pdf" className={styles.downloadBtn}>
